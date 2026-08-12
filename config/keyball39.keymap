@@ -51,7 +51,7 @@
             bindings = <&kp G>, <&kp ESC>, <&tog PLAIN>;
         };
 
-        // Number row tap dances - letter on tap, number on double tap
+        // Number row tap dances - QWERTY letter on tap, number on double tap
         td_q: tap_dance_q {
             compatible = "zmk,behavior-tap-dance";
             label = "TAP_DANCE_Q";
@@ -68,52 +68,28 @@
             bindings = <&kp W>, <&kp N2>;
         };
 
-        td_f: tap_dance_f {
+        td_e: tap_dance_e {
             compatible = "zmk,behavior-tap-dance";
-            label = "TAP_DANCE_F";
+            label = "TAP_DANCE_E";
             #binding-cells = <0>;
             tapping-term-ms = <160>;
-            bindings = <&kp F>, <&kp N3>;
+            bindings = <&kp E>, <&kp N3>;
         };
 
-        td_p: tap_dance_p {
+        td_r: tap_dance_r {
             compatible = "zmk,behavior-tap-dance";
-            label = "TAP_DANCE_P";
+            label = "TAP_DANCE_R";
             #binding-cells = <0>;
             tapping-term-ms = <160>;
-            bindings = <&kp P>, <&kp N4>;
+            bindings = <&kp R>, <&kp N4>;
         };
 
-        td_g: tap_dance_g {
+        td_t: tap_dance_t {
             compatible = "zmk,behavior-tap-dance";
-            label = "TAP_DANCE_G";
+            label = "TAP_DANCE_T";
             #binding-cells = <0>;
             tapping-term-ms = <160>;
-            bindings = <&kp G>, <&kp N5>;
-        };
-
-        td_j: tap_dance_j {
-            compatible = "zmk,behavior-tap-dance";
-            label = "TAP_DANCE_J";
-            #binding-cells = <0>;
-            tapping-term-ms = <160>;
-            bindings = <&kp J>, <&kp N6>;
-        };
-
-        td_l: tap_dance_l {
-            compatible = "zmk,behavior-tap-dance";
-            label = "TAP_DANCE_L";
-            #binding-cells = <0>;
-            tapping-term-ms = <160>;
-            bindings = <&kp L>, <&kp N7>;
-        };
-
-        td_u: tap_dance_u {
-            compatible = "zmk,behavior-tap-dance";
-            label = "TAP_DANCE_U";
-            #binding-cells = <0>;
-            tapping-term-ms = <160>;
-            bindings = <&kp U>, <&kp N8>;
+            bindings = <&kp T>, <&kp N5>;
         };
 
         td_y: tap_dance_y {
@@ -121,7 +97,23 @@
             label = "TAP_DANCE_Y";
             #binding-cells = <0>;
             tapping-term-ms = <160>;
-            bindings = <&kp Y>, <&kp N9>;
+            bindings = <&kp Y>, <&kp N6>;
+        };
+
+        td_u: tap_dance_u {
+            compatible = "zmk,behavior-tap-dance";
+            label = "TAP_DANCE_U";
+            #binding-cells = <0>;
+            tapping-term-ms = <160>;
+            bindings = <&kp U>, <&kp N7>;
+        };
+
+        td_i: tap_dance_i {
+            compatible = "zmk,behavior-tap-dance";
+            label = "TAP_DANCE_I";
+            #binding-cells = <0>;
+            tapping-term-ms = <160>;
+            bindings = <&kp I>, <&kp N8>;
         };
 
         td_o: tap_dance_o {
@@ -129,7 +121,15 @@
             label = "TAP_DANCE_O";
             #binding-cells = <0>;
             tapping-term-ms = <160>;
-            bindings = <&kp O>, <&kp N0>;
+            bindings = <&kp O>, <&kp N9>;
+        };
+
+        td_p: tap_dance_p {
+            compatible = "zmk,behavior-tap-dance";
+            label = "TAP_DANCE_P";
+            #binding-cells = <0>;
+            tapping-term-ms = <160>;
+            bindings = <&kp P>, <&kp N0>;
         };
     };
 
@@ -189,11 +189,11 @@
         compatible = "zmk,keymap";
 
         default_layer {
-            label = "COLEMAK";
+            label = "QWERTY";
             bindings = <
-&td_q         &td_w &td_f &td_p &td_g                            &td_j     &td_l         &td_u     &td_y    &kp BSPC
-&kp A         &kp R &kp S &kp T &kp D                            &kp H     &kp N         &kp E     &kp I    &td_o
-&kp Z         &kp X &kp C &kp V &kp B                            &kp K     &kp M         &kp COMMA &kp DOT  &kp SQT
+&td_q         &td_w &td_e &td_r &td_t                            &td_y     &td_u         &td_i     &td_o    &td_p
+&kp A         &kp S &kp D &kp F &kp G                            &kp H     &kp J         &kp K     &kp L    &kp SEMI
+&kp Z         &kp X &kp C &kp V &kp B                            &kp N     &kp M         &kp COMMA &kp DOT  &kp FSLH
 &mt LCTRL ESC                   &td_shift &lm MOD LALT &kp SPACE &td_shift &lt SYS ENTER &kp TAB   &kp FSLH &kp SEMI
             >;
         };
@@ -210,13 +210,14 @@
 
         sys_layer {
             label = "SYS";
-            // BT/USB controls live on this layer:
-            //   row 3 col 6:  OUT_TOG  -- toggle USB <-> BLE host output
+            // Connectivity controls and deliberate ZMK Studio unlock:
+            //   bottom left: BT profile 0, clear profile, Studio unlock
+            //   row 3 col 6: OUT_TOG -- toggle USB <-> BLE host output
             bindings = <
 &kp F1       &kp F2     &kp F3     &kp F4     &kp F5                     &kp C_BRI_UP &kp C_VOL_UP &kp HOME   &kp PSCRN &kp PG_UP
 &kp F6       &kp F7     &kp F8     &kp F9     &kp F10                    &kp C_BRI_DN &kp C_VOL_DN &kp END    &kp UP    &kp PG_DN
 &kp F11      &kp F12    &kp F13    &cah       &kp DEL                    &out OUT_TOG &kp C_MUTE   &kp LEFT   &kp DOWN  &kp RIGHT
-&bt BT_SEL 0                                  &bt BT_CLR &trans &macro_l &macro_u     &trans       &kp C_PREV &kp C_PP  &kp C_NEXT
+&bt BT_SEL 0                                  &bt BT_CLR &studio_unlock &macro_l &macro_u     &trans       &kp C_PREV &kp C_PP  &kp C_NEXT
             >;
         };
 

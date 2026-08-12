@@ -1,7 +1,7 @@
 if SHIELD_KEYBALL39_LEFT
 
 config ZMK_KEYBOARD_NAME
-	default "Keyball39"
+	default "Singularity"
 
 config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
 	default 1

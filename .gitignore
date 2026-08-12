@@ -3,6 +3,7 @@ result
 result-*
 .direnv/
 
+.venv/
 # Build artifacts
 build/
 firmware/
@@ -15,6 +16,7 @@ zephyr/
 zmk/
 bootloader/
 tools/
+zmk-pmw3610-driver/
 
 # IDE
 .vscode/
